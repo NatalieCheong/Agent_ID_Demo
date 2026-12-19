@@ -4,6 +4,8 @@ A working showcase of what changes when an AI agent stops borrowing your login a
 It is the companion project to the blog post
 [Your AI agent should not be logged in as you.](https://www.nataliecheong.com/blog/agent-own-identity)
 
+**[Try the live demo](https://nataliecheong.github.io/Agent_ID_Demo/)** in your browser. It runs as a scripted demo; the real keys, checks, approvals and log run when you start the Python server.
+
 ![Three agents in a 3D view. With its own key, a hijacked agent reaches one system and is stopped by revoking that key. On a shared login, the same hijacked agent reaches all four systems, and changing the password stops every agent.](docs/demo.gif)
 
 The recording runs the same three moments in both setups:
@@ -79,8 +81,9 @@ python -m agent_identity.server
 
 Open http://127.0.0.1:8000.
 
-The `docs/` folder also works as a static site with no backend (for example on GitHub Pages). In that case the
-page says so and follows a script in the browser.
+The `docs/` folder also works as a static site with no backend, which is how the
+[live demo](https://nataliecheong.github.io/Agent_ID_Demo/) is served. In that case the page says so and follows a
+script in the browser.
 
 ## Tests
 
