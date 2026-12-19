@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Identity · one identity for each agent</title>
+<meta name="description" content="Three agents on a shared login versus one identity each: scoped keys that expire, approval for sensitive actions and a log per agent. A working showcase with a 3D live view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<div class="brand"><h1>Agent Identity</h1><span>A one-identity-per-agent showcase by Natalie Cheong · sample company, sample data</span></div>
+<div class="controls"><div class="mode"><span id="ml">How the agents sign in</span>
+<div class="seg" role="group" aria-labelledby="ml">
+<button type="button" data-mode="shared" aria-pressed="false">Shared login</button>
+<button type="button" data-mode="own" aria-pressed="true">One identity each</button>
+</div></div></div>
+</div><div class="banner"><div id="banner"></div></div></header>
+<section class="toolbar" aria-label="Try it">
+<div class="rowx"><h2>Three moments to try</h2>
+<button type="button" class="playbtn" id="run">Run normal work</button>
+<button type="button" class="ghost" id="skip">Skip ahead one day</button>
+<button type="button" class="ghost" id="leak">Use a leaked key</button>
+<span class="rowx" id="shared-ctl" hidden><button type="button" class="ghost" id="pw">Change your password</button></span>
+<button type="button" class="ghost" id="restart">Start again</button>
+<span class="clock" id="clock"></span></div>
+<div class="note-box" id="note" aria-live="polite"></div>
+</section>
+<main class="wrap">
+<div class="top2">
+<section class="stage" aria-label="Live view of agents, keys and systems">
+<canvas id="scene" role="img" aria-label="Three-dimensional view of three agents, the keys they sign in with, and four company systems. With a shared login every agent reaches every system through one key. With one identity each, every agent has its own key that reaches only the systems its task needs."></canvas>
+<div class="legend"><div><span><i style="background:#2FD9FF"></i>Normal call</span><span><i style="background:#FF4FD8"></i>Call from a hijacked agent or a stranger</span><span><i style="border:2px solid #9D7BFF"></i>An agent's own key</span><span>Drag to rotate</span></div><div id="sc-count"></div></div>
+</section>
+<div class="side">
+<section class="card"><div class="head"><h2>Waiting for your approval</h2><span>Sensitive actions</span></div><ul class="plain" id="approvals"></ul></section>
+<section class="card"><div class="head"><h2>Three questions</h2><span>Answered for this setup</span></div><ul class="plain" id="questions"></ul></section>
+</div>
+</div>
+<section class="card"><div class="head"><h2>Inventory</h2><span>Every agent, the credential it uses and who owns it</span></div>
+<div class="tbl"><table class="inv"><thead><tr><th scope="col" style="width:22%">Agent</th><th scope="col" style="width:16%">Credential</th><th scope="col" style="width:22%">What it can reach</th><th scope="col" style="width:14%">Key expires</th><th scope="col" style="width:9%">Status</th><th scope="col" style="width:17%">Try</th></tr></thead><tbody id="inv"></tbody></table></div></section>
+<section class="card"><div class="head"><h2>Log</h2><div class="filters" id="filters" role="group" aria-label="Show log lines for"></div></div><ul class="logl" id="log"></ul></section>
+</main>
+<p class="foot">The company, its agents and all figures are sample data. Companion to the post <a href="https://www.nataliecheong.com/blog/agent-own-identity">Your AI agent should not be logged in as you.</a></p>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
